@@ -17,7 +17,7 @@ Considering all those reasons, it was decided to perform a IA refactoring, in or
  
 The Architecture of the old IA is depicted in the Figure below. Here you can see the deployment of the VIM and WIM containers and their modules inside. **Both containers comprise the IA component** and interact with the other internal components (mainly the MANO Framework) through a Message Bus (RabbitMQ), by using a predefined set of message requests and responses. 
 
-[Old IA Architecture Figure]
+![Old IA Architecture](https://github.com/sonata-nfv/tng-sp-ia/blob/master/old_IA.png)
 
 Common to all VIM/WIM modules is an NorthBound Interface **(NBI) function**, which is able to receive messages, unpack them and identify the VIM/WIM module to which it corresponds, and redirect the message internally to it. On return, the NBI function receives the data, packs it and **sends the response** back to the **IA-outside** through the **Message Bus**. In some messages, e.g. collect resources for all available VIMs, multiple VIMs may be queried to collect data. In this case, they are sequentially requested, the response data is appended, packed together to form the response, and sent it back towards the IA-outside.
 
@@ -40,10 +40,18 @@ Using this architecture, the requests that involve the contribution of multiple 
 
 Beyond messaging interaction, proxying and redirection functions, the NBI is also responsible to store in the database data which is common to all plug-ins, e.g. to provide the list of available VIMs/WIMs. Actually, some API requests e.g. asking for available VIMs/WIMs, doesn't need to be forwarded to the plug-ins, but instead they are directly responded by the NBI sub-component.
 
-[New IA Architecture Figure]
+![New IA Architecture](https://github.com/sonata-nfv/tng-sp-ia/blob/master/new_IA.png)
 
 ## Gradual Evolution
 
 *work in progress*
 
+Merge of VIM and WIM into a Big Container (in case cannot be deployed many Java Containers).
 
+![Joint VIM/WIM IA Architecture](https://github.com/sonata-nfv/tng-sp-ia/blob/master/interim1_IA.png)
+
+Migration process from Big Container to the new Architecture
+
+![Transition IA Architecture](https://github.com/sonata-nfv/tng-sp-ia/blob/master/interim2_IA.png)
+
+END
