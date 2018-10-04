@@ -44,13 +44,11 @@ Beyond messaging interaction, proxying and redirection functions, the NBI is als
 
 ## Gradual Evolution
 
-*work in progress*
-
-Merge of VIM and WIM into a Big Container (in case cannot be deployed many Java Containers).
+As the Java 8 has some issues running into containers, to reduce resources consumption, it could be required to decrease the number of IA related containers. The proposed approach keeps the NBI Container and concentrates all VIM/WIM plug-ins into a single Container. The Figure below depicts this model, merging all VIMs and WIMs into a Big Container.
 
 ![Joint VIM/WIM IA Architecture](https://github.com/sonata-nfv/tng-sp-ia/blob/master/interim1_IA.png)
 
-Migration process from Big Container to the new Architecture
+From the Big Container situation, some plug-ins can be gradually moved out from the Big Container to an isolated Container. Also new Containers will be placed from scratch in an Isolated Container. The Figure below depicts this model. Using the internal Message Bus this is transparent, and there is nothing to change on the NBI. Only the plug-in that is moved out needs to be removed from the Big Container.
 
 ![Transition IA Architecture](https://github.com/sonata-nfv/tng-sp-ia/blob/master/interim2_IA.png)
 
