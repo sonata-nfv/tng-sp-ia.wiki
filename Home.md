@@ -52,4 +52,4 @@ From the Big Container situation, some plug-ins can be gradually moved out from 
 
 ![Transition IA Architecture](https://github.com/sonata-nfv/tng-sp-ia/blob/master/images/interim2_IA.png)
 
-END
+*Note: This Gradual evolution will be only required in case we cannot find a solution for Containers with Java-components.*
