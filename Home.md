@@ -27,7 +27,7 @@ The code for both containers is stored in a **single repository**.
 
 The solution to fix the issues that motivated this IA refactoring can be summarized as follows:
 * Create a **NBI** sub-component fully detached from the different VIM/WIM plug-ins, and running in a container;
-* Create a **VIM/WIM wraper** sub-components isolated from NBI, and running each in a single container;
+* Create a **VIM/WIM wrapper** sub-components isolated from NBI, and running each in a single container;
 * Introduce an **internal Message Bus** (RabbitMQ), used to communication between the NBI and the VIM/WIM plug-ins;
 * Within the internal Message Bus, plug-in have its own topics, isolating the traffic from each others' (e.g. ia.deployment.**heat**)
 * Unlike before, **VIMs and WIMs** share a **common NBI**, which acts as proxy for the different plug-ins;
