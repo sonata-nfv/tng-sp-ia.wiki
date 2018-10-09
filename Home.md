@@ -53,3 +53,6 @@ From the Big Container situation, some plug-ins can be gradually moved out from 
 ![Transition IA Architecture](https://github.com/sonata-nfv/tng-sp-ia/blob/master/images/interim2_IA.png)
 
 *Note: This Gradual evolution will be only required in case we cannot find a solution for Containers with Java-components.*
+
+### Documentation
+1. [NBI-WRAPPER-Interface](https://github.com/sonata-nfv/tng-sp-ia/wiki/NBI-WRAPPER-Interface)
