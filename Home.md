@@ -5,4 +5,5 @@ The tng-sp-ia repository is the evolution of the Infrastructure Abstraction (IA)
 ## Documentation 
 1. [Refactoring Motivations](https://github.com/sonata-nfv/tng-sp-ia/wiki/Refactoring-Motivations)
 2. [Architecture Evolution](https://github.com/sonata-nfv/tng-sp-ia/wiki/Architecture-Evolution)
-3. [NBI-WRAPPER-Interface](https://github.com/sonata-nfv/tng-sp-ia/wiki/NBI-WRAPPER-Interface)
+3. [API Reference](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference)
+4. [NBI-WRAPPER-Interface](https://github.com/sonata-nfv/tng-sp-ia/wiki/NBI-WRAPPER-Interface)
