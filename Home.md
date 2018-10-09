@@ -55,4 +55,5 @@ From the Big Container situation, some plug-ins can be gradually moved out from 
 *Note: This Gradual evolution will be only required in case we cannot find a solution for Containers with Java-components.*
 
 ### Documentation
-1. [NBI-WRAPPER-Interface](https://github.com/sonata-nfv/tng-sp-ia/wiki/NBI-WRAPPER-Interface)
+1. [Refactoring Motivations](https://github.com/sonata-nfv/tng-sp-ia/wiki/Refactoring-Motivations)
+2. [NBI-WRAPPER-Interface](https://github.com/sonata-nfv/tng-sp-ia/wiki/NBI-WRAPPER-Interface)
