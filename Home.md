@@ -45,5 +45,5 @@ From the Big Container situation, some plug-ins can be gradually moved out from 
 
 ### Documentation
 1. [Refactoring Motivations](https://github.com/sonata-nfv/tng-sp-ia/wiki/Refactoring-Motivations)
-2. [Architecture](https://github.com/sonata-nfv/tng-sp-ia/wiki/Architecture)
+2. [Architecture Evolution](https://github.com/sonata-nfv/tng-sp-ia/wiki/Architecture-Evolution)
 3. [NBI-WRAPPER-Interface](https://github.com/sonata-nfv/tng-sp-ia/wiki/NBI-WRAPPER-Interface)
