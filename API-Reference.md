@@ -60,7 +60,6 @@ For each NFVI-PoP involved in the deployment of a network service, the function 
 
 * **topic:** `infrastructure.service.chain.configure`
 * **data:** `{service_instance_id: String, nsd: SonataNSDescriptor, vnfds: [{ SonataVNFDescriptor }], vnfrs: [{ SonataVNFRecord }], nap: {ingresses: [{ location:String, nap:x.x.x.x/y }], egresses: [{ location:String, nap:x.x.x.x/y }] }}`
-
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
 
 ## Deconfigure intra-PoP chaining
@@ -71,7 +70,6 @@ Remove the SFC rules in all NFVI-PoP involved in the deployment of a specific ne
 * **data:** `{service_instance_id: String}`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED" _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
 
-
 ## Remove a VNF instance for a Service
 
 Remove a specific VNF instance of a given Network Service instance from a given compute VIM.
@@ -79,14 +77,12 @@ Remove a specific VNF instance of a given Network Service instance from a given 
 * **data:** `{service_instance_id: String, vim_uuid: String, vnf_uuid: String}`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED" _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
 
-
 ## Remove Service instance
 
 Remove all the VNFs instances of a given Network Service instance from the whole NFVI.
 * **topic:** `infrastructure.service.remove`
 * **data:** `{instance_uuid: String}`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED" _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
-
 
 ## Add a WIM
 
@@ -105,6 +101,7 @@ Retrieve a list of the WIMs registered to the IA.
 * **return:** `[{uuid: String, name: String, attached_vims: [Strings]}]`, when exist an error, _request_status_ is "ERROR", _message_ field carries a string with the error message and the other fields are empty.
 
 ## Link VIM to WIM
+
 Store in the WIM repository the connection information of a NFVI-PoP (i.e. Compute VIM) to a specific WIM. 
 
 * **topic:** `infrastructure.management.wan.attach`
