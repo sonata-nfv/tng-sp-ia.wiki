@@ -1,5 +1,6 @@
-#### @Deprecated
-
+```diff
+- @Deprecated
+```
 As the Java 8 has some issues running into containers, to reduce resources consumption, it could be required to decrease the number of IA related containers. The proposed approach keeps the NBI Container and concentrates all VIM/WIM plug-ins into a single Container. The Figure below depicts this model, merging all VIMs and WIMs into a Big Container.
 
 ![Joint VIM/WIM IA Architecture](https://github.com/sonata-nfv/tng-sp-ia/blob/master/images/interim1_IA.png)
