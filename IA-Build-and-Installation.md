@@ -22,7 +22,7 @@ repo_pass=sonata
 
 ### VIM/WIM Wrappers
 
-To build the VIM/Wim Wrappers that are developed in Java the procedure was the same like [IA-NBI].
+To build the VIM/Wim Wrappers that are developed in Java the procedure was the same like [IA-NBI](https://github.com/sonata-nfv/tng-sp-ia/wiki/IA-Build-and-Installation#ia-nbi).
 
 ## Basic configuration 
 Basic configurations are limited to the connectivity parameters to these entities. What follows is valid for both the IA-NBI and the VIM/WIM Wrappers containers. These configuration parameters are stored in relevant configuration files ([broker.config](https://github.com/sonata-nfv/son-sp-infrabstract/blob/master/vim-adaptor/broker.config) and [postgres.config](https://github.com/sonata-nfv/son-sp-infrabstract/blob/master/vim-adaptor/postgres.config)) that are passed to the container in the container building phase.
@@ -71,6 +71,7 @@ sed -i "s/REPOPASS/$repo_pass/" /etc/son-mano/postgres.config
 ```
 
 ## VIMs and WIMs configuration 
+@Deprecated ??
 
 Once the two containers of the abstraction layer are running and configured, there is still no information stored in the Infrastructure repository on the VIMs/WIMs to be used as NFVI. Since this information is more structured and can change at runtime, the IA provides a set of API through which those can be configured. Anyway, the only endpoint that the IA offers is through the message bus, therefore this configuration is facilitated for the users through the Gatekeeper module Gtk_vim and the Sonata GUI, which provides a more user-friendly way of configuring NFVI. The following image exemplifies the minimum configuration steps required to configure a simple NFVI composed by one NFVI PoP and one WIM.
 
