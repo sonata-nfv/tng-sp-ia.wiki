@@ -32,7 +32,7 @@ Return a list of the registered Network VIMs.
 
 ## Remove VIM
 
-Remove a VIM from the the VIM-Adaptor, being it a Network VIM or a Compute VIM. If a compute VIM is removed, also the Network VIM attached to it will be removed.
+Remove a VIM from the the IA, being it a Network VIM or a Compute VIM. If a compute VIM is removed, also the Network VIM attached to it will be removed.
 
 * **topic:** `infrastructure.management.{network,compute}.remove`
 * **data:** `{uuid:String}`
