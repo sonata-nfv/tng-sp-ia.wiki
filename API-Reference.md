@@ -43,7 +43,7 @@ Remove a VIM from the the IA, being it a Network VIM or a Compute VIM.
 Prepare a list of NFVI-PoP for the deployment of a NS instance. This includes pre-deploying VNF images in the relevant image repository (e.g. Glance or Docker image repository) and creating network facilities to which VNFs will be attached.
 
 * **topic:** `infrastructure.service.prepare`
-* **data:** `{instance_id: String, vim_list: [{uuid: String, vm_images: [{image_uuid: String, image_url: String}]]}]}`
+* **data:** `{instance_id: String, vim_list: [{uuid: String, vm_images: [{image_uuid: String, image_url: String}]}]}`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
 
 ## Deploy a VNF instance for a Service
@@ -51,18 +51,8 @@ Prepare a list of NFVI-PoP for the deployment of a NS instance. This includes pr
 Deploy a VNF given the relevant VNFD, the UUID of the compute VIM in which the VNF must be deployed and the service instance ID of the relevant network service instance. This call returns an incomplete VNF Record containing the field that are generated at the infrastructural level, such as VNFC number and identifiers, IP and MAC addresses, etc.
 
 * **topic:** `infrastructure.function.deploy`
-* **data:** `{vim_uuid: String, service_instance_id: String, vnfd: SonataVNFDescriptor}
-* **return:** `{ instanceName: String, instanceVimUuid: String, vimUuid: String, request_status: String, vnfr: SonataVNFRecord }`
-
-## Scale a VNF instance for a Service
-
-Scaling a VNF given the VNF instance ID and a list VDUs and the updated number of instances per VDU. This call returns an incomplete VNF Record containing the updated fields that are generated at the infrastructural level.
-
-* **topic:** `infrastructure.function.scale`
-* **data:** `{vnf_instance_id: String, vdus: [{ vdu_id: String, updated_instances_number: String }]}`
-* **return:** `{request_status: String, message: String, vnfr: SonataVNFRecord}` when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
-
-**NOTE**: This functionality is still under development.
+* **data:** `{vim_uuid: String, service_instance_id: String, vnfd: SonataVnfDescriptor}
+* **return:** `{ instanceName: String, instanceVimUuid: String, vimUuid: String, request_status: String, ip_mapping: [SonataIpMapping], vnfr: SonataVnfRecord, message: String }`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
 
 ## Configure intra-PoP chaining
 
