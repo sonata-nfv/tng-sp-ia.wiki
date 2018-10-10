@@ -1,6 +1,6 @@
 # Northbound API 
 The Infrastructure Abstraction is reachable on the follow topics on the Service Platform message broker:
-* [Add Compute VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#add-compute-vim)
+* `infrastructure.management.compute.add`: [Add Compute VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#add-compute-vim)
 * [Add Network VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#add-network-vim)
 * [List Compute VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#list-compute-vim)
 * [List Network VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#list-network-vim)
