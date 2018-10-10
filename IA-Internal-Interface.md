@@ -1,10 +1,10 @@
-The internal interface is necessary to connect the IA-NBI to the VIM/WIM Wrappers, like you can see in the [new architecture](https://github.com/sonata-nfv/tng-sp-ia/wiki/Architecture-Evolution#new-architecture) page.
+The new Infrastructure Abstraction architecture introduces an internal interface between the IA-NBI (NorthBound Interface) and the VIM/WIM Wrappers, as depicted in [new IA architecture](https://github.com/sonata-nfv/tng-sp-ia/wiki/Architecture-Evolution#new-architecture). This internal interface is message-based (RabbitMQ) and is very similar to the NorthBound Interface between the IA and the MANO Framework.
 
-To implement this a new exchange was created in the RabbitMQ adding the string "-ia" to the exchange name of the NBI (e.g.: "son-kernel" ato "son-kernel-ia"). In this exchange all the wrappers create a queue and bind the topics that are expect(e.g. "infrastructure.heat.#"), and the IA-NBI bind the topics "nbi.#".
-The approach followed was change the topics received by the IA-NBI from north, add the wrapper name(should be unique) after string "infrastructure" (e.g. the topic for deploy in the heat wrapper change from "infrastructure.function.deploy" to 
-"infrastructure.heat.function.deploy") and change the header field "reply_to" adding the string "nbi." in the begin. In the topics received from south, the IA-NBI remove the string "nbi." from the topic and process the message forwarding the correct topic to north.
+The IA internal interface is implemented in a new RabbitMQ "Exchange" in order to isolate the traffic from the external messages. This internal "Exchange" is named by appending the suffix "-ia" to the external "Exchange", i.e. "son-kernel-ia". In the internal "Exchange" all IA Wrappers create a queue and bind to the topics they are interested to. Topics in the internal "Exchange" follow a similar namespace as in the external IA "Exchange", but they include the name of the Wrapper (e.g. the "infrastructure.#" topic becomes "infrastructure.heat.#"). In the opposite direction, the IA-NBI binds topics "nbi.#" to receive responses from the Wappers in the internal "Exchange".
 
-The topics that IA-NBI send to VIM/WIM Wrappers are the following (the content are the same received):
+When the IA-NBI receives a message from north, it adds the Wrapper name (unique), for example "infrastructure.function.deploy" becomes "infrastructure.heat.function.deploy". In addition, it changes the header field "reply_to", prepending it with "nbi.". As an example, the topic "xxxxx" becomes "nbi.xxxxx". In the opposite direction, when the IA-NBI receives a response from Wrappers, it removes the "nbi." prefix from the topic and process the message by forwarding it to the outside via external "Exchange".
+
+The topics that the IA-NBI send to IA Wrappers are the following:
 * `infrastructure.{wrapper name}.management.compute.list`: [List Compute VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#list-compute-vim)
 * `infrastructure.{wrapper name}.service.prepare`: [Prepare NFVI for service deployment](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#prepare-nfvi-for-service-deployment)
 * `infrastructure.{wrapper name}.function.deploy`: [Deploy a VNF instance for a Service](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#deploy-a-vnf-instance-for-a-service)
@@ -15,6 +15,8 @@ The topics that IA-NBI send to VIM/WIM Wrappers are the following (the content a
 * `infrastructure.{wrapper name}.service.wan.configure`: [Configure WAN for service instance](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#configure-wan-for-service-instance)
 * `infrastructure.{wrapper name}.service.wan.deconfigure`: [Deconfigure WAN for service instance](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#deconfigure-wan-for-service-instance)
 
-In the momment the wrappers names that are configured are: 
+*Note: The messages content (body) is not changed by the IA-NBI*
+
+At this moment, the following IA Wrappers names that are configured 
 * Vim Wrappers: heat, mock and ovs
 * Wim Wrappers: vtn and mock
