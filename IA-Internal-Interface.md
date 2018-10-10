@@ -1,5 +1,3 @@
-# IA Internal Interface
-
 The internal interface is necessary to connect the IA-NBI to the VIM/WIM Wrappers, like you can see in the [new architecture](https://github.com/sonata-nfv/tng-sp-ia/wiki/Architecture-Evolution#new-architecture) page.
 
 To implement this a new exchange was created in the RabbitMQ adding the string "-ia" to the exchange name of the NBI (e.g.: "son-kernel" ato "son-kernel-ia"). In this exchange all the wrappers create a queue and bind the topics that are expect(e.g. "infrastructure.heat.#"), and the IA-NBI bind the topics "nbi.#".
