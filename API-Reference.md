@@ -71,11 +71,20 @@ Remove the SFC rules in all NFVI-PoP involved in the deployment of a specific ne
 * **data:** `{service_instance_id: String}`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED" _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
 
+
+## Remove a VNF instance for a Service
+
+Remove a specific VNF instance of a given Network Service instance from a given vim.
+* **topic:** `infrastructure.function.remove`
+* **data:** `{service_instance_id: String, vim_uuid: String, vnf_uuid: String}`
+* **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED" _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
+
+
 ## Remove Service instance
 
 Remove all the VNFs instances of a given Network Service instance from the whole NFVI.
 * **topic:** `infrastructure.service.remove`
-* **data:** `{instance_id: String}`
+* **data:** `{instance_uuid: String}`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED" _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
 
 
