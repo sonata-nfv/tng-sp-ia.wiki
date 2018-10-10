@@ -1,8 +1,22 @@
 # Northbound API 
 The Infrastructure Abstraction is reachable on the follow topics on the Service Platform message broker:
-* [Add Compute VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference)
-* [Add Network VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference)
-
+* [Add Compute VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#add-compute-vim)
+* [Add Network VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#add-network-vim)
+* [List Compute VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#list-compute-vim)
+* [List Network VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#list-network-vim)
+* [Remove VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#remove-vim)
+* [Prepare NFVI for service deployment](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#prepare-nfvi-for-service-deployment)
+* [Deploy a VNF instance for a Service](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#deploy-a-vnf-instance-for-a-service)
+* [Configure intra-PoP chaining](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#configure-intra-pop-chaining)
+* [Deconfigure intra-PoP chaining](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#deconfigure-intra-pop-chaining)
+* [Remove a VNF instance for a Service](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#remove-a-vnf-instance-for-a-service)
+* [Remove Service instance](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#remove-service-instance)
+* [Add a WIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#add-a-wim)
+* [List WIMs](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#list-wims)
+* [Link VIM to WIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#link-vim-to-wim)
+* [Remove WIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#remove-wim)
+* [Configure WAN for service instance](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#configure-wan-for-service-instance)
+* [Deconfigure WAN for service instance](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#deconfigure-wan-for-service-instance)
 
 ## Add Compute VIM
 
