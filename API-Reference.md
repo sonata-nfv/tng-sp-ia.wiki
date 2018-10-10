@@ -20,7 +20,7 @@ Return a list of the registered compute VIMs, along with basic information on th
 
 * **topic:** `infrastructure.management.compute.list`
 * **data:** null
-* **return:**  `{[{vim_uuid: String, vim_city: String, vim_domain: String, vim_name: String, vim_endpoint: String, memory_total: int, memory_used: int, core_total: int, core_used: int}]}`
+* **return:**  `{[{vim_uuid: String, vim_city: String, vim_domain: String, vim_name: String, vim_endpoint: String, memory_total: int, memory_used: int, core_total: int, core_used: int}]}`, when exist an error, _request_status_ is "ERROR", _message_ field carries a string with the error message and the other fields are empty.
 
 ## List Network VIM
 
@@ -28,7 +28,7 @@ Return a list of the registered Network VIMs.
 
 * **topic:** `infrastructure.management.network.list`
 * **data:** null
-* **return:** `{[ { vim_uuid: String, vim_city: String, vim_name: String, vim_endpoint: String } ]}`
+* **return:** `{[ { vim_uuid: String, vim_city: String, vim_name: String, vim_endpoint: String } ]}`, when exist an error, _request_status_ is "ERROR", _message_ field carries a string with the error message and the other fields are empty.
 
 ## Remove VIM
 
@@ -51,25 +51,15 @@ Prepare a list of NFVI-PoP for the deployment of a NS instance. This includes pr
 Deploy a VNF given the relevant VNFD, the UUID of the compute VIM in which the VNF must be deployed and the service instance ID of the relevant network service instance. This call returns an incomplete VNF Record containing the field that are generated at the infrastructural level, such as VNFC number and identifiers, IP and MAC addresses, etc.
 
 * **topic:** `infrastructure.function.deploy`
-* **data:** `{vim_uuid: String, service_instance_id: String, vnfd: SonataVnfDescriptor}
-* **return:** `{ instanceName: String, instanceVimUuid: String, vimUuid: String, request_status: String, ip_mapping: [SonataIpMapping], vnfr: SonataVnfRecord, message: String }`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
+* **data:** `{vim_uuid: String, service_instance_id: String, vnfd: SonataVnfDescriptor}`
+* **return:** `{ instanceName: String, instanceVimUuid: String, vimUuid: String, request_status: String, ip_mapping: [{ SonataIpMapping }], vnfr: SonataVnfRecord, message: String }`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message and the other fields are empty.
 
 ## Configure intra-PoP chaining
 
 For each NFVI-PoP involved in the deployment of a network service, the function chaining between VNFs deployed in the same PoP is configured following the specification contained in the NS Forwarding graph and configured for the flows specified in the ingress_nap and egress_nap list, which is retrieved from the information specified by the SP user during the service instantiation request described in the D43_BSS_Module.
 
 * **topic:** `infrastructure.service.chain.configure`
-* **data:**
-```
-{
- service_instance_id: String, 
- nsd: SonataNSDescriptor, 
- vnfds: [{ SonataVNFDescriptor }], 
- vnfrs: [{ SonataVNFRecord }], 
- ingresses: [{ location:String, nap:x.x.x.x/y }], 
- egresses: [{ location:String, nap:x.x.x.x/y }]
-}
-```
+* **data:** `{service_instance_id: String, nsd: SonataNSDescriptor, vnfds: [{ SonataVNFDescriptor }], vnfrs: [{ SonataVNFRecord }], nap: {ingresses: [{ location:String, nap:x.x.x.x/y }], egresses: [{ location:String, nap:x.x.x.x/y }] }}`
 
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
 
