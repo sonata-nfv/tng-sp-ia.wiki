@@ -6,7 +6,7 @@ To implement this a new exchange was created in the RabbitMQ adding the string "
 The approach followed was change the topics received by the IA-NBI from north, add the wrapper name(should be unique) after string "infrastructure" (e.g. the topic for deploy in the heat wrapper change from "infrastructure.function.deploy" to 
 "infrastructure.heat.function.deploy") and change the header field "reply_to" adding the string "nbi." in the begin. In the topics received from south, the IA-NBI remove the string "nbi." from the topic and process the message forwarding the correct topic to north.
 
-The topics that IA-NBI send to VIM/WIM Wrappers are the following:
+The topics that IA-NBI send to VIM/WIM Wrappers are the following (the content are the same received):
 * `infrastructure.{wrapper name}.management.compute.list`: [List Compute VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#list-compute-vim)
 * `infrastructure.{wrapper name}.service.prepare`: [Prepare NFVI for service deployment](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#prepare-nfvi-for-service-deployment)
 * `infrastructure.{wrapper name}.function.deploy`: [Deploy a VNF instance for a Service](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference#deploy-a-vnf-instance-for-a-service)
