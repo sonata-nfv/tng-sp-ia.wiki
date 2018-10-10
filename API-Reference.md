@@ -1,17 +1,17 @@
 ## Add Compute VIM
 
-Register a Compute VIM to the VIM-Adaptor.
+Register a Compute VIM to the IA.
 
 * **topic:** `infrastructure.management.compute.add`
-* **data:** `{ vim_type: String, configuration: { tenant_ext_router: String, tenant_ext_net: String, tenant: String }, city: String, country: String, vim_address: String, username: String, pass: String }`
+* **data:** `{ vim_type: String, configuration: { tenant_ext_router: String, tenant_ext_net: String, tenant: String }, city: String, country: String, vim_address: String, username: String, pass: String, domain: String, name: String }`
 * **return:**  `{request_status: String, uuid: String, message: String}`  when _request_status_ is "COMPLETED", _uuid_ field carries the UUID of the registered VIM and _message_ field is null, when _request_status_ is "ERROR", _message_ field carries a string with the error message, and the _uuid_ field is empty.
 
 ## Add Network VIM
 
-Register a Network VIM to the VIM-Adaptor, also specifying the Compute VIM to which it is attached.
+Register a Network VIM to the IA, also specifying the Compute VIM to which it is attached.
 
 * **topic:** `infrastructure.management.network.add`
-* **data:** `{ vim_type: String, vim_address: String, username: String, city: String, country: String, pass: String, configuration: { compute_uuid: String } }`, compute_uuid must contain the UUID of a compute VIM already registered to the platform.
+* **data:** `{ vim_type: String, vim_address: String, username: String, city: String, country: String, pass: String, configuration: { compute_uuid: String }, domain: String, name: String }`, compute_uuid must contain the UUID of a compute VIM already registered to the platform.
 * **return:** `{request_status: String, uuid: String, message: String}`, when _request_status_ is "COMPLETED", _uuid_ fields carries the UUID of the registered VIM and _message_ field is null, when _request_status_ is "ERROR", _message_ field carries a string with the error message, and the _uuid_ field is empty.
 
 ## List Compute VIM
@@ -20,7 +20,7 @@ Return a list of the registered compute VIMs, along with basic information on th
 
 * **topic:** `infrastructure.management.compute.list`
 * **data:** null
-* **return:**  `{[{vim_uuid: String, vim_city{ service_instance_id: String, nsd: SonataNSDescriptor, vnfds: [{ SonataVNFDescriptor }], vnfrs: [{ SonataVNFRecord }], ingresses: [{ location:String, nap:x.x.x.x/y }], egresses: [{ location:String, nap:x.x.x.x/y }] }: String, vim_name: String, vim_endpoint: String, memory_total: int, memory_used: int, core_total: int, core_used: int}]}`
+* **return:**  `{[{vim_uuid: String, vim_city: String, vim_domain: String, vim_name: String, vim_endpoint: String, memory_total: int, memory_used: int, core_total: int, core_used: int}]}`
 
 ## List Network VIM
 
