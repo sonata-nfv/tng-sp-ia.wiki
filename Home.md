@@ -12,7 +12,7 @@ The tng-sp-ia repository is the evolution of the Infrastructure Abstraction (IA)
 6. [Usage and examples](https://github.com/sonata-nfv/tng-sp-ia/wiki/Usage-and-examples)
 ### IA-NBI
 1. [Architecture](https://github.com/sonata-nfv/tng-sp-ia/wiki/IA-NBI-Architecture)
-### VIM/WIM Wrappers
+### IA-Wrappers
 1. [OVS Wrapper](https://github.com/sonata-nfv/tng-sp-ia/wiki/OVS-Wrapper)
 2. [VTN Wrapper](https://github.com/sonata-nfv/tng-sp-ia/wiki/VTN-Wrapper)
 ### Installation
