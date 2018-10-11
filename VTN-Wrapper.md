@@ -3,7 +3,6 @@ In order to control the WAN, we are using VTN Manager, a component of OpenDaylig
 
 This information can only be provided by the owner and as a result when the TANGO custom WIM is installed, the owner also has to populate the database with the required data. This data includes a particular segment of their deployment, the port id and virtual bridge name of where this segment is attached to the SDN switch, as well as an approximate physical location.
 
-
 Below we list the REST API calls available and their functions: 
 
 ###  Add Service Configuration 
