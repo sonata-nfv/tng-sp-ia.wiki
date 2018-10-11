@@ -2,6 +2,8 @@
 
 The tng-sp-ia repository is the evolution of the Infrastructure Abstraction (IA) component, replacing the old [son-sp-infrabstract](https://github.com/sonata-nfv/son-sp-infrabstract) repository.
 
+In the TANGO Service Platform the Infrastructure Abstraction plays the role of an abstraction layer between the MANO framework and the underlying (virtualised) infrastructure. The Infrastructure Abstraction allows the MANO's entities to interact with the infrastructure, regardless of the specific technology used to manage it. It exposes interfaces to manage service and VNF instances, retrieve monitoring information about the infrastructure status, reserve resources for services deployment, configure networking aspects. It is composed of two different modules, the Infrastructure abstraction North Band Interface (IA-NBI) and the VIM/WAN Wrappers (IA-Wrappers). The IA-NBI is responsible for exposing an interface to interact with different vendors of VIMs/WIMs, throught the correct IA-Wrappers. The IA-Wrappers manage computational, network or storage resource in one or more NVFi Points of Presence to the TANGO MANO framework, and allows the service platform to manage network resources connecting different NFVi-PoPs in a vendor agnostic fashion, in order to provide connectivity to the deployed services.
+
 ## Documentation 
 ### IA
 1. [Refactoring Motivations](https://github.com/sonata-nfv/tng-sp-ia/wiki/Refactoring-Motivations)
