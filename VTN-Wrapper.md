@@ -1,7 +1,3 @@
-##  VTN Wrapper  
-***
-
-
 In order to control the WAN, we are using VTN Manager, a component of OpenDaylight, that allows us to manage the network using SDN technologies. With the VTN we are able to set traffic flow rules, controlling the network traffic, allowing, prohibiting or redirecting the packets that match the conditions applied. The VTN wrapper consists of a RESTful API, as well as a SQLite DB, that need to be located both in the same host PC that OpenDaylight+VTN Manager are installed. These parts, the API and the WIM_info DB compose the new TANGO custom WIM, catered to the projects needs. The RESTful API in practice, is integrated upon the already existent VTN REST API and acts as a wrapper for the IA component, combining multiple VTN functions in a single call. The WIM_info database provides information about the hardware configuration of the infrastructure owner. The owner needs an SDN switch that he will have configured and registered to be controlled by ODL+VTN. 
 ![](http://wiki.sonata-nfv.eu/images/2/23/Multi_WIM.jpg)
 
