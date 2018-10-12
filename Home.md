@@ -9,9 +9,10 @@ In the TANGO Service Platform the Infrastructure Abstraction plays the role of a
 1. [Refactoring Motivations](https://github.com/sonata-nfv/tng-sp-ia/wiki/Refactoring-Motivations)
 2. [Architecture Evolution](https://github.com/sonata-nfv/tng-sp-ia/wiki/Architecture-Evolution)
 3. [Introduction](https://github.com/sonata-nfv/tng-sp-ia/wiki/Introduction)
-4. [API Reference](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference)
-5. [IA RabbitMQ Internal Interface](https://github.com/sonata-nfv/tng-sp-ia/wiki/IA-RabbitMQ-Internal-Interface)
-6. [Usage and examples](https://github.com/sonata-nfv/tng-sp-ia/wiki/Usage-and-examples)
+4. [WAN Infrastracture Manager](https://github.com/sonata-nfv/tng-sp-ia/wiki/WAN-Infrastracture-Manager)
+5. [API Reference](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference)
+6. [IA RabbitMQ Internal Interface](https://github.com/sonata-nfv/tng-sp-ia/wiki/IA-RabbitMQ-Internal-Interface)
+7. [Usage and examples](https://github.com/sonata-nfv/tng-sp-ia/wiki/Usage-and-examples)
 ### IA-NBI
 1. [Architecture](https://github.com/sonata-nfv/tng-sp-ia/wiki/IA-NBI-Architecture)
 ### IA-Wrappers
