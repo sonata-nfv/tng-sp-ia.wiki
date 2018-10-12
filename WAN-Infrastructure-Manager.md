@@ -1,4 +1,4 @@
-WAN Infrastracture Manager (WIM) provides connectivity services between the NFVI-POPs and connectivity to Physical Network Functions. This functional block may be **added as a specialized VIM**, in particular for new greenfield virtualised deployments. Alternatively, a WIM can also be an existing component of the ***OSS/BSS functional block***. 
+WAN Infrastructure Manager (WIM) provides connectivity services between the NFVI-POPs and connectivity to Physical Network Functions. This functional block may be **added as a specialized VIM**, in particular for new greenfield virtualised deployments. Alternatively, a WIM can also be an existing component of the ***OSS/BSS functional block***. 
 
 The main functionalities offered by WIM are: 
 
