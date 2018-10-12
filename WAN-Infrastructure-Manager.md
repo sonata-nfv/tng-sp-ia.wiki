@@ -35,3 +35,11 @@ For this example, multiple connectivity services are requested by the Resource O
 This requires each NFVI-PoP VIM to establish a virtual network within its NFVI-PoP, the WIM to establish a virtual network between the NFVI-PoP 1 gateway and the NFVI-PoP 2 gateway, the WIM to establish connectivity between
 * the PNF endpoint1 and NFVI-PoP 1 gateway, and the NFVI-PoP 2 VIM to establish connectivity between PNF
 * endpoint 2 and the NFVI-PoP 2 gateway.
+
+## Data Model
+
+The data model used to represent WIM was defined to include multiple NFVI-PoP and multiple WAN areas (i.e. multiple WIMs). The following image shows an abstract view of the overall NFVI model.
+
+![An abstract view of the overall NFVI model used by the Infrastructure Abstraction, including the multi-WIM/multi-VIM abstraction](http://wiki.sonata-nfv.eu/images/b/b5/NFVIModel.png)
+
+More information on the WIM-Specific data model are available in the [VTN Wrapper](https://github.com/sonata-nfv/tng-sp-ia/wiki/VTN-Wrapper) section.
