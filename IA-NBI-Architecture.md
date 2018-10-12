@@ -3,6 +3,6 @@ This section describes the Internal Architecture of the IA-NBI. The module is co
 
 Call processors, which implement the common processing aspects of procedures for the different API calls, act as a conceptual border between the two parts of the IA-NBI. The lower part of the IA-NBI is responsible for the actual interaction with the VIM/WIM Wrappers and with the DB. Its architecture is sketched in following figure.
 
-![IA-NBI southbound architecture ??](??)
+![IA-NBI southbound architecture](http://wiki.sonata-nfv.eu/images/e/e5/InfraAbstractSoftwareArchNorth.png)
 
 Call processors can read and write in the DB, process messages, and redirect/forward messages to the correct VIM/WIM Wrappers through rabbitMQ. The call processors to redirect/forward messages to VIM/WIM Wrappers, get the VIM/WIM vendor from the message content and DB, for contact the correct VIM/WIM Wrapper. For more information about this interface see the section [IA RabbitMQ Internal Interface](https://github.com/sonata-nfv/tng-sp-ia/wiki/IA-RabbitMQ-Internal-Interface).
