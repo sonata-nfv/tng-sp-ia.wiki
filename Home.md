@@ -15,7 +15,8 @@ In the TANGO Service Platform the Infrastructure Abstraction plays the role of a
 ### IA-NBI
 1. [Architecture](https://github.com/sonata-nfv/tng-sp-ia/wiki/IA-NBI-Architecture)
 ### IA-Wrappers
-1. [OVS Wrapper (SFC)](https://github.com/sonata-nfv/tng-sp-ia/wiki/OVS-Wrapper)
-2. [VTN Wrapper](https://github.com/sonata-nfv/tng-sp-ia/wiki/VTN-Wrapper)
+1. [HEAT Wrapper (OpenStack)](https://github.com/sonata-nfv/tng-sp-ia/wiki/HEAT-Wrapper)
+2. [OVS Wrapper (SFC)](https://github.com/sonata-nfv/tng-sp-ia/wiki/OVS-Wrapper)
+3. [VTN Wrapper](https://github.com/sonata-nfv/tng-sp-ia/wiki/VTN-Wrapper)
 ### Installation
 1. [IA Build and Installation](https://github.com/sonata-nfv/tng-sp-ia/wiki/IA-Build-and-Installation)
