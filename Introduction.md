@@ -27,3 +27,10 @@ Wrappers are divided into four categories:
 
 Each of this wrappers is designed to be an interface, offering specific functions which are combined to implement the IA API. Compute, Network and Storage VIM wrappers are considered as the three parts of a NFVI-PoP, so to able to store Virtual Machines (VMs) images, deploy these VMs and configure their internal networking. For this reason, for each Compute wrapper registered to the IA, there must be a relevant Storage wrapper to store the images needed for the service deployment, and a relevant Network wrapper to enforce network configuration on the instances of these images.
 
+## Wrapper architecture
+
+The figure below presents a simplified architecture of the internal components of the VIM/WIM Wrappers. 
+
+![Software Architecture of the upper part of the WIM Infrastructure Adaptor.](http://wiki.sonata-nfv.eu/images/2/2f/Wimadaptor.png)
+
+Northbound-wise, the VIM/WIM wrapper interfaces with the RabbitMQ Message Bus. Southbound-wise, the VIM/WIM wrapper interfaces with the VIM(s) or WIM(s). A specific wrapper is used depending of VIM/WIM implementation and supported interfaces. 
