@@ -1,11 +1,11 @@
-# Example Flow 
+# Example Flow for VIM Wrappers
 As an example, let us take into consideration the "infrastructure.service.prepare", the "infrastructure.function.deploy" and the "infrastructure.service.chain.configure" calls documented in the [API reference](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference). This needs several steps to be completed:
 * In the first place, the IA-NBI receives the call  "infrastructure.service.prepare", and forward to the correct compute VIM Wrapper(s). The compute VIM Wrapper(s) receives the call and must prepare the environment in the selected PoP(s) in order to host the deployment. This step includes pre-load (if needed) the VM images used by the service in the relevant VIM image repository. After this step, the compute VIM Wrapper(s) notify the IA-NBI, witch join the reply(s) and forward through the NBI. 
 * In the second place, the IA-NBI receives the call(s)  "infrastructure.function.deploy", and forward to the correct compute VIM Wrapper(s). The compute VIM Wrapper(s) receives the call(s) and the VNFD that comes with the request can be passed to the translation and deployment process. The actual deployment phase happens asynchronously under the hood of the compute VIM wrapper, which notifies the IA-NBI when the process is completed, witch forward all the replys(s) separately through the NBI. 
 * In the third place, once the service has been successfully deployed by the compute vim wrapper(s),the IA-NBI receives the call  "infrastructure.service.chain.configure", and forward to the correct network VIM Wrapper(s). The network VIM Wrapper(s) receives the call(s), and enforce the network configuration based on the Service Forwarding Graph (SFG) contained in the request.
 After these steps, the service instance is ready to be used, so the WAN can be configured to route the relevant traffic to/through them. The details of WAN configuration are detailed in the [WIM Adaptor](https://github.com/sonata-nfv/son-sp-infrabstract/wiki/ArchitectureWIM) section.
 
-## Multi-PoP Deployment example
+## Multi-PoP Deployment example for VIM Wrappers
 To better understand how the combination of these wrapper and models can be used to ensure the foreseen functionalities we will navigate through an example. The following figure shows the initial state of a NFVI composed by two PoP, both using their instance of OpenStack heat as a compute VIM (VIM1 and VIM2 in the figure),  and an instance of our OVS SFC agent as Network VIM (for simplicity, we omit the compute VIM operation from the picture). 
 
 ![Initial state of two NFVI-PoP, the relevant VIMs and the IA entities](http://wiki.sonata-nfv.eu/images/8/83/InitState.png)
@@ -24,13 +24,12 @@ After this process is completed the SLM triggers the FLM to handle the deploymen
 After all the VNFs have been deployed, the control goes back to the SLM, which issues another request to the IA to configure the VNF chain(s). Also in this case, the IA-NBI receives the request and forward the call to the network VIM wrapper (Ovs Wrapper) of PoP1 and PoP2 to serve it. The Ovs Wrapper will receive the NS forwarding graphs, together with the NSR and the VNFRs of the deployed service instance, so to be able to compute the the service graph, and configure it through the OVS SFC agent they wrap. The following figure shows the status of the system after this procedure is completed. The red arrows represent forwarding/routing rules configured in the Neutron controlled through the SFC agent.
 ![Service status after SFC configuration](http://wiki.sonata-nfv.eu/images/c/c0/SFC-conf.png)
 
+## Multi-PoP Deployment example for WIM Wrappers
 
-## Multi-PoP Deployment example
+This section continues the deployment example documented in the last section. 
+After these steps, the service instance is ready to be used, so the WAN can be configured to route the relevant traffic to/through them. Therefore, the WIM Wrappers are called to deal with the configuration of the underlying WIM(s). Also in this case, the configuration is kept hidden by a relevant WIM wrapper, that receives the configuration parameters for the WAN, and enforces it with the specific technology it is wrapping.
 
-This section continues the deployment example documented in [Vim-Adaptor example](https://github.com/sonata-nfv/son-sp-infrabstract/wiki/VIM-Adaptor-Usage) section of this documentation. 
-After [these steps](https://github.com/sonata-nfv/son-sp-infrabstract/wiki/VIM-Adaptor-Usage), the service instance is ready to be used, so the WAN can be configured to route the relevant traffic to/through them. Therefore, the WIM-Adaptor sub-module is called to deal with the configuration of the underlying WIM(s). Also in this case, the configuration is kept hidden by a relevant WIM wrapper, that receives the configuration parameters for the WAN, and enforces it with the specific technology it is wrapping.
-
-The SLM calls for the WAN to be configured, so that user traffic could be processed by the new NS instance. This time, the WIM adaptor receives the request and calls the relevant WIM wrapper, passing it the ordered list of the involved PoPs and the identifier of the traffic flow to be redirected. The VTN WIM will set up the WAN so to redirect traffic that was previously flowing from the server to the users, through the involved NFVI-PoP (Green numbered arrows in the figure).
+The SLM calls for the WAN to be configured, so that user traffic could be processed by the new NS instance. This time, the IA-NBI receives the request and forward the call to the relevant WIM wrapper (VTN Wrapper). The VTN Wrapper receives the request with the ordered list of the involved PoPs and the identifier of the traffic flow to be redirected, and will set up the WAN so to redirect traffic that was previously flowing from the server to the users, through the involved NFVI-PoP (Green numbered arrows in the figure).
 ![Service status after WIM configuration](http://wiki.sonata-nfv.eu/images/e/eb/WIM-conf.png)
 
 ## Service Lifecycle Status management
