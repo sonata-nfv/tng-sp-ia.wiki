@@ -16,7 +16,7 @@ The role of WIM is important both in the multi-PoP scenarios, i.e multiple NFVI-
 An example network topology to understand the positioning of the WIM in the general view of ETSI NFV is shown in 
 the following figure.
 
-![Example network topology including the WIM](http://wiki.sonata-nfv.eu/images/c/ca/Wimcontrol.png)
+![Example network topology including the WIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/images/Wimcontrol.png)
 
 For this example, multiple connectivity services are requested by the Resource Orchestration component of the NFVO:
 * Virtual network between gateway in NFVI-PoP 1 and VNF1.
@@ -40,6 +40,6 @@ This requires each NFVI-PoP VIM to establish a virtual network within its NFVI-P
 
 The data model used to represent WIM was defined to include multiple NFVI-PoP and multiple WAN areas (i.e. multiple WIMs). The following image shows an abstract view of the overall NFVI model.
 
-![An abstract view of the overall NFVI model used by the Infrastructure Abstraction, including the multi-WIM/multi-VIM abstraction](http://wiki.sonata-nfv.eu/images/b/b5/NFVIModel.png)
+![An abstract view of the overall NFVI model used by the Infrastructure Abstraction, including the multi-WIM/multi-VIM abstraction](https://github.com/sonata-nfv/tng-sp-ia/wiki/images/NFVIModel.png)
 
 More information on the WIM-Specific data model are available in the [VTN Wrapper](https://github.com/sonata-nfv/tng-sp-ia/wiki/VTN-Wrapper) section.
