@@ -3,7 +3,7 @@
 ```
 As the Java 8 has some issues running into containers, to reduce resources consumption, it could be required to decrease the number of IA related containers. The proposed approach keeps the NBI Container and concentrates all VIM/WIM plug-ins into a single Container. The Figure below depicts this model, merging all VIMs and WIMs into a Big Container.
 
-<img src="https://github.com/sonata-nfv/tng-sp-ia/wiki/images/interim1_IA.png" width="480">
+<img src="https://github.com/sonata-nfv/tng-sp-ia/wiki/images/interim1_IA.png" width="420">
 
 From the Big Container situation, some plug-ins can be gradually moved out from the Big Container to an isolated Container. Also new Containers will be placed from scratch in an Isolated Container. The Figure below depicts this model. Using the internal Message Bus this is transparent, and there is nothing to change on the NBI. Only the plug-in that is moved out needs to be removed from the Big Container.
 
