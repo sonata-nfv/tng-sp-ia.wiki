@@ -31,6 +31,6 @@ Each of this wrappers is designed to be an interface, offering specific function
 
 The figure below presents a simplified architecture of the internal components of the VIM/WIM Wrappers. 
 
-![Software Architecture of the upper part of the WIM Infrastructure Adaptor.](https://github.com/sonata-nfv/tng-sp-ia/wiki/images/Wimadaptor.png)
+![Software Architecture of the upper part of the WIM Infrastructure Adaptor.](https://github.com/sonata-nfv/tng-sp-ia/wiki/images/Wrapper_arch.png)
 
 Northbound-wise, the VIM/WIM wrapper interfaces with the RabbitMQ Message Bus. Southbound-wise, the VIM/WIM wrapper interfaces with the VIM(s) or WIM(s). A specific wrapper is used depending of VIM/WIM implementation and supported interfaces. 
