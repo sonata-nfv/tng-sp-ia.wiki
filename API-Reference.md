@@ -40,7 +40,7 @@ Return a list of the registered compute VIMs, along with basic information on th
 
 * **topic:** `infrastructure.management.compute.list`
 * **data:** null
-* **return:**  `{[{vim_uuid: String, type: String, vim_city: String, vim_domain: String, vim_name: String, vim_endpoint: String, memory_total: int, memory_used: int, core_total: int, core_used: int}]}`, when exist an error, _request_status_ is "ERROR", _message_ field carries a string with the error message and the other fields are empty.
+* **return:**  `{[{vim_uuid: String, type: String, vim_city: String, vim_domain: String, vim_name: String, vim_endpoint: String, memory_total: int, memory_used: int, core_total: int, core_used: int}]}`, when exist an error, _request_status_ is "ERROR", _message_ field carries a string with the error message and the other fields are empty. Type field can be "vm" or "container".
 
 ## List Network VIM
 
