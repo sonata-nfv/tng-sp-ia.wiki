@@ -15,6 +15,7 @@ In the TANGO Service Platform the Infrastructure Abstraction plays the role of a
 7. [IA RabbitMQ Internal Interface](https://github.com/sonata-nfv/tng-sp-ia/wiki/IA-RabbitMQ-Internal-Interface)
 8. [API Reference](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference)
 9. [Usage and examples](https://github.com/sonata-nfv/tng-sp-ia/wiki/Usage-and-examples)
+10. [QoS](https://github.com/sonata-nfv/tng-sp-ia/wiki/QoS)
 
 ### IA-Wrappers
 1. [HEAT Wrapper (OpenStack)](https://github.com/sonata-nfv/tng-sp-ia/wiki/HEAT-Wrapper)
