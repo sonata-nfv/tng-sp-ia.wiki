@@ -16,6 +16,7 @@ In the TANGO Service Platform the Infrastructure Abstraction plays the role of a
 8. [API Reference](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference)
 9. [Usage and examples](https://github.com/sonata-nfv/tng-sp-ia/wiki/Usage-and-examples)
 10. [QoS](https://github.com/sonata-nfv/tng-sp-ia/wiki/QoS)
+10. [Miscellaneous](https://github.com/sonata-nfv/tng-sp-ia/wiki/Miscellaneous)
 
 ### IA-Wrappers
 1. [HEAT Wrapper (OpenStack)](https://github.com/sonata-nfv/tng-sp-ia/wiki/HEAT-Wrapper)
