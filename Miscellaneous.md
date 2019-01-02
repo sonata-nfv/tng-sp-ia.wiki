@@ -48,3 +48,13 @@ virtual_deployment_units:
   ...
 ```
 `Note:` In a future, when the networks will be created based in the NSD, the IP can be assigned to the network range.
+
+* CIDR Specification in NSD/VNFD
+
+```yaml
+virtual_links:
+  - id: mgmt
+    cidr: 10.0.0.0/24
+  ...
+```
+`Note:` This is a feature in develepment, in a future, can be managed the conflicts with the cidr provided in the vim DB.
