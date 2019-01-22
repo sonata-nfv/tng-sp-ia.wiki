@@ -43,13 +43,12 @@ The QoS Policy can be assigned to neutron ports or networks.
 
 Regarding this feature,the project was decided to provide support for the rules bandwidth_limit and minimum_bandwidth. The rule dscp_marking was considered out of scope.
 To bypass the problem of admin creation only for the QoS policies and rules. The openstack owner/admin needs to create them a priori (like the flavors), and the wrapper will choose the QoS policy wich have the features more close to the requirements in the VNFD (similar to the flavor choose).
-The QoS policy is assigned to the neutron port, when this appears in the VNFD CPs.
+The QoS policy is assigned to the neutron port, when this appears in the VNFD CPs, or to the neutron network, when this appears in the VNFD/NSD VLs.
 
-`Note1:` In a future, when the networks will be created based in the NSD, the QoS policy can be assigned to the network.
+`Note1:` For use the minimum_bandwidth, the network needs to be a provider network of a sr-iov ethernet interface. This requires changes in the implementation.
 
-`Note2:` For use the minimum_bandwidth, the network of that CP needs to be a provider network of a sr-iov ethernet interface. This requires changes in the implementation.
-
-The QoS can be specified in the VNFD by QoS Policy name, or by requirements. Next you can see a excert of a VNFD, with these examples:
+The QoS can be specified in the NSD/VNFD by QoS Policy name, or by requirements.
+Next you can see a excerpt of a VNFD, with these examples for CPs:
 ```yaml
 virtual_deployment_units:
 ...
@@ -66,4 +65,20 @@ virtual_deployment_units:
         bandwidth: 0
         bandwidth_unit: kbps
    ...
+```
+Next you can see a excerpt of a VNFD/NSD, with these examples for VLs:
+```yaml
+virtual_links:
+- id: input
+  qos: bw-limiter
+  ...
+- id: output
+  qos_requirements:
+    bandwidth_limit:
+      bandwidth: 2
+      bandwidth_unit: Mbps
+    minimum_bandwidth:
+      bandwidth: 0
+      bandwidth_unit: kbps
+  ...
 ```
