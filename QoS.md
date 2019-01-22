@@ -48,6 +48,7 @@ The QoS policy is assigned to the neutron port, when this appears in the VNFD CP
 `Note1:` For use the minimum_bandwidth, the network needs to be a provider network of a sr-iov ethernet interface. This requires changes in the implementation.
 
 The QoS can be specified in the NSD/VNFD by QoS Policy name, or by requirements.
+
 Next you can see a excerpt of a VNFD, with these examples for CPs:
 ```yaml
 virtual_deployment_units:
