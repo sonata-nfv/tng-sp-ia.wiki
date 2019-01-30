@@ -13,10 +13,11 @@ In the TANGO Service Platform the Infrastructure Abstraction plays the role of a
 5. [Possible-cases-for-the-WIM-Wrappers](https://github.com/sonata-nfv/tng-sp-ia/wiki/Possible-cases-for-the-WIM-Wrappers)
 6. [IA-NBI-Architecture](https://github.com/sonata-nfv/tng-sp-ia/wiki/IA-NBI-Architecture)
 7. [IA RabbitMQ Internal Interface](https://github.com/sonata-nfv/tng-sp-ia/wiki/IA-RabbitMQ-Internal-Interface)
-8. [API Reference](https://github.com/sonata-nfv/tng-sp-ia/wiki/API-Reference)
-9. [Usage and examples](https://github.com/sonata-nfv/tng-sp-ia/wiki/Usage-and-examples)
-10. [QoS](https://github.com/sonata-nfv/tng-sp-ia/wiki/QoS)
-10. [Miscellaneous](https://github.com/sonata-nfv/tng-sp-ia/wiki/Miscellaneous)
+8. [RabbitMQ API Reference](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference)
+9. [Rest API Reference](https://github.com/sonata-nfv/tng-sp-ia/wiki/Rest-API-Reference)
+10. [Usage and examples](https://github.com/sonata-nfv/tng-sp-ia/wiki/Usage-and-examples)
+11. [QoS](https://github.com/sonata-nfv/tng-sp-ia/wiki/QoS)
+12. [Miscellaneous](https://github.com/sonata-nfv/tng-sp-ia/wiki/Miscellaneous)
 
 ### IA-Wrappers
 1. [HEAT Wrapper (OpenStack)](https://github.com/sonata-nfv/tng-sp-ia/wiki/HEAT-Wrapper)
