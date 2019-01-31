@@ -6,6 +6,7 @@ The Infrastructure Abstraction is reachable on the Rest API on the follow option
 | List existing Compute VIMs | GET | `curl http://localhost:8082/api/ia/v1/vims` |
 | Get specific Compute VIM based on uuid | GET | `curl http://localhost:8082/api/ia/v1/vims/{vim_uuid}` |
 | Add a new Compute VIM | POST | `curl -X POST -H "content-type:application/json"  http://localhost:8082/api/ia/v1/vims -d '{json_data}'` |
+| Delete specific Compute VIM based on uuid | DELETE | `curl -X DELETE http://localhost:8082/api/ia/v1/vims/{vim_uuid}` |
 
 ## Input Parameters Examples 
 json_data:
