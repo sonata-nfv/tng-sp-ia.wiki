@@ -10,7 +10,11 @@ The Infrastructure Abstraction is reachable on the Rest API on the follow option
 | Delete specific VIM based on uuid | DELETE | `curl -X DELETE http://localhost:8082/api/ia/v1/vims/{vim_uuid}` |
 
 ## Input Parameters Examples 
-json_data:
+type:
+* `heat`
+* `k8s`
+
+json_data for type `heat`:
 ```json
 {
         "uuid": "1111-22222222-33333333-4444",     // optional
@@ -27,6 +31,19 @@ json_data:
         "private_network_length": "16",
         "external_network_id": "3283ec5d-984e-46e7-8eac-312a79b878f1",
         "external_router_id": "eecdb2e2-bae8-443e-b96a-bc8871cf4ddc"
+}
+```
+
+json_data for type `k8s`:
+```json
+{
+        "uuid": "1111-22222222-33333333-5555",     // optional
+        "name": "My K8s VIM", 
+        "country": "Milky Way",                    // optional
+        "city": "Random Galaxy",                  // optional
+        "endpoint": "6.6.6.6", 
+        "config": "..."
+
 }
 ```
 
