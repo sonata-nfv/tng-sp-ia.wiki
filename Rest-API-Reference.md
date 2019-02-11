@@ -42,7 +42,7 @@ json_data for type `k8s`:
         "country": "Milky Way",                    // optional
         "city": "Random Galaxy",                  // optional
         "endpoint": "6.6.6.6", 
-        "config": "..."
+        "config": {...}
 
 }
 ```
