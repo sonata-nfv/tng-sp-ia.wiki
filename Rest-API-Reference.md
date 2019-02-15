@@ -1,15 +1,15 @@
-# Rest API `under development`
+# Rest API
 The Infrastructure Abstraction is reachable on the Rest API on the follow options:
-
+## VIMs: 
 | Action | HTTP Method | Endpoint |
 | --- | --- | --- |
 | List existing VIMs | GET | `curl http://localhost:8082/api/ia/v1/vims` |
 | Get specific VIM based on uuid | GET | `curl http://localhost:8082/api/ia/v1/vims/{vim_uuid}` |
-| Add a new Compute VIM | POST | `curl -X POST -H "content-type:application/json"  http://localhost:8082/api/ia/v1/vims/{type} -d '{json_data}'` |
+| Add a new VIM | POST | `curl -X POST -H "content-type:application/json"  http://localhost:8082/api/ia/v1/vims/{type} -d '{json_data}'` |
 | Update specific VIM based on uuid | PATCH | `curl -X POST -H "content-type:application/json"  http://localhost:8082/api/ia/v1/vims/{type}/{vim_uuid} -d '{json_data}'` |
 | Delete specific VIM based on uuid | DELETE | `curl -X DELETE http://localhost:8082/api/ia/v1/vims/{vim_uuid}` |
 
-## Input Parameters Examples 
+### Input Parameters Examples 
 type:
 * `heat`
 * `k8s`
@@ -40,10 +40,40 @@ json_data for type `k8s`:
         "uuid": "1111-22222222-33333333-5555",     // optional
         "name": "My K8s VIM", 
         "country": "Milky Way",                    // optional
-        "city": "Random Galaxy",                  // optional
+        "city": "Random Galaxy",                   // optional
         "endpoint": "6.6.6.6", 
         "config": {...}
 
+}
+```
+
+## WIMs: 
+| Action | HTTP Method | Endpoint |
+| --- | --- | --- |
+| List existing WIMs | GET | `curl http://localhost:8082/api/ia/v1/wims` |
+| Get specific WIM based on uuid | GET | `curl http://localhost:8082/api/ia/v1/wims/{wim_uuid}` |
+| Add a new WIM | POST | `curl -X POST -H "content-type:application/json"  http://localhost:8082/api/ia/v1/wims/{type} -d '{json_data}'` |
+| Update specific WIM based on uuid | PATCH | `curl -X POST -H "content-type:application/json"  http://localhost:8082/api/ia/v1/wims/{type}/{wim_uuid} -d '{json_data}'` |
+| Delete specific WIM based on uuid | DELETE | `curl -X DELETE http://localhost:8082/api/ia/v1/wims/{wim_uuid}` |
+
+### Input Parameters Examples 
+type:
+* `tapi`
+
+json_data for type `tapi`:
+```json
+{
+        "uuid": "1111-22222222-33333333-4444",     // optional
+        "name": "MyTAPIWIM", 
+        "endpoint": "172.31.2.1:8080", 
+        "username": "tango",                       // optional
+        "password": "t4ng0",                       // optional
+        "authkey": "...",                          // optional
+        "vim_list": [
+             "vim_uuid1",
+             "vim_uuid2",
+             "vim_uuid3"
+        ]
 }
 ```
 
