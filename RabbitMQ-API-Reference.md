@@ -7,6 +7,7 @@ The Infrastructure Abstraction is reachable on the follow topics on the Service 
 * `infrastructure.management.{network,compute}.remove`: [Remove VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#remove-vim)
 * `infrastructure.service.prepare`: [Prepare NFVI for service deployment](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#prepare-nfvi-for-service-deployment)
 * `infrastructure.function.deploy`: [Deploy a VNF instance for a Service](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#deploy-a-vnf-instance-for-a-service)
+* `infrastructure.function.configure`: [Configure a VNF instance for a Service](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#configure-a-vnf-instance-for-a-service)
 * `infrastructure.service.chain.configure`: [Configure intra-PoP chaining](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#configure-intra-pop-chaining)
 * `infrastructure.chain.deconfigure`: [Deconfigure intra-PoP chaining](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#deconfigure-intra-pop-chaining)
 * `infrastructure.function.remove`: [Remove a VNF instance for a Service](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#remove-a-vnf-instance-for-a-service)
@@ -73,6 +74,14 @@ Deploy a VNF given the relevant VNFD, the UUID of the compute VIM in which the V
 * **topic:** `infrastructure.function.deploy`
 * **data:** `{vim_uuid: String, service_instance_id: String, vnfd: SonataVnfDescriptor}`
 * **return:** `{ instanceName: String, instanceVimUuid: String, vimUuid: String, request_status: String, ip_mapping: [{ SonataIpMapping }], vnfr: SonataVnfRecord, message: String }`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message and the other fields are empty.
+
+## Configure a VNF instance for a Service
+
+Configure a VNF given the UUID of the compute VIM, the service instance ID and the specific fields for configure. (e.g. for k8s vim wrapper, the fields for configuration are: cdu_id, envs and func_id) 
+
+* **topic:** `infrastructure.function.configure`
+* **data:** `{vim_uuid: String, service_instance_id: String, ...}`
+* **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
 
 ## Configure intra-PoP chaining
 
