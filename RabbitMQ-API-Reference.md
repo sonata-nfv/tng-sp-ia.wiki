@@ -93,10 +93,10 @@ For each NFVI-PoP involved in the deployment of a network service, the function 
 
 ## Deconfigure intra-PoP chaining
 
-Remove the SFC rules in all NFVI-PoP involved in the deployment of a specific network service instance.
+Remove the SFC rules in the given Compute VIM related to the deployment of a specific network service instance.
 
 * **topic:** `infrastructure.chain.deconfigure`
-* **data:** `{service_instance_id: String}`
+* **data:** `{service_instance_id: String, vim_uuid: String}`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED" _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
 
 ## Remove a VNF instance for a Service
@@ -108,9 +108,9 @@ Remove a specific VNF instance of a given Network Service instance from a given 
 
 ## Remove Service instance
 
-Remove all the VNFs instances of a given Network Service instance from the whole NFVI.
+Remove all the VNFs instances of a given Network Service instance from the given compute VIM.
 * **topic:** `infrastructure.service.remove`
-* **data:** `{instance_uuid: String}`
+* **data:** `{instance_uuid: String, vim_uuid: String}`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED" _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
 
 ## Add a WIM
@@ -155,8 +155,8 @@ Configure the WAN to allow traffic flow defined by the pair (''ingress_nap'',''e
 
 ## Deconfigure WAN for service instance
 
-Remove the WAN configuration associated with a Network Service instance.
+Remove the WAN configuration associated with a Network Service instance for a given WIM.
 
 * **topic:** `infrastructure.service.wan.deconfigure`
-* **data:** `{service_instance_id: String}`
+* **data:** `{service_instance_id: String, wim_uuid: String}`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR" or "fail", message field carries a string with the error message.
