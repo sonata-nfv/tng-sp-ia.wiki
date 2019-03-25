@@ -37,11 +37,11 @@ Register a Network VIM to the IA, also specifying the Compute VIM to which it is
 
 ## List Compute VIM
 
-Return a list of the registered compute VIMs, along with basic information on the resource totally available and consumed in this VIM.
+Return a list of the registered compute VIMs and NEPs, along with basic information on the resource totally available and consumed in this VIM.
 
 * **topic:** `infrastructure.management.compute.list`
 * **data:** null
-* **return:**  `{[{vim_uuid: String, type: String, vim_city: String, vim_domain: String, vim_name: String, vim_endpoint: String, memory_total: int, memory_used: int, core_total: int, core_used: int}]}`, when exist an error, _request_status_ is "ERROR", _message_ field carries a string with the error message and the other fields are empty. Field 'type' can be "vm" or "container".
+* **return:**  `{vim_list: [{vim_uuid: String, type: String, vim_city: String, vim_domain: String, vim_name: String, vim_endpoint: String, memory_total: int, memory_used: int, core_total: int, core_used: int}], nep_list: [{nep_uuid: String, type: String, nep_name: String}]}`, when exist an error, _request_status_ is "ERROR", _message_ field carries a string with the error message and the other fields are empty. Field 'type' can be "vm" or "container".
 
 ## List Network VIM
 
