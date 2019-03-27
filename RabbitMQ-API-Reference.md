@@ -127,7 +127,7 @@ Retrieve a list of the WIMs registered to the IA.
 
 * **topic:** `infrastructure.management.wan.list`
 * **data:** `null`
-* **return:** `[{uuid: String, name: String, attached_vims: [Strings], attached_endpoints: [Strings]}, qos: [{node_1: String, node_2: String, latency: String: latency_unit: String, bandwidth: String, bandwidth_unit: String}]]`, when exist an error, _request_status_ is "ERROR", _message_ field carries a string with the error message and the other fields are empty.
+* **return:** `[{uuid: String, name: String, attached_vims: [Strings], attached_endpoints: [Strings]}, qos: [{node_1: String, node_2: String, latency: int: latency_unit: String, bandwidth: int, bandwidth_unit: String}]]`, when exist an error, _request_status_ is "ERROR", _message_ field carries a string with the error message and the other fields are empty.
 
 ## Link VIM to WIM
 
