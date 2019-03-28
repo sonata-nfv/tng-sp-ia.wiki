@@ -6,6 +6,8 @@ The Infrastructure Abstraction is reachable on the follow topics on the Service 
 * `infrastructure.management.network.list`: [List Network VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#list-network-vim)
 * `infrastructure.management.{network,compute}.remove`: [Remove VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#remove-vim)
 * `infrastructure.service.prepare`: [Prepare NFVI for service deployment](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#prepare-nfvi-for-service-deployment)
+* `infrastructure.service.network.create`: [Create Networks for service deployment](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#create-networks-for-service-deployment)
+* `infrastructure.service.network.delete`: [Delete Networks for service deployment](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#delete-networks-for-service-deployment)
 * `infrastructure.function.deploy`: [Deploy a VNF instance for a Service](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#deploy-a-vnf-instance-for-a-service)
 * `infrastructure.function.configure`: [Configure a VNF instance for a Service](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#configure-a-vnf-instance-for-a-service)
 * `infrastructure.service.chain.configure`: [Configure intra-PoP chaining](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#configure-intra-pop-chaining)
@@ -65,6 +67,22 @@ Prepare a list of NFVI-PoP for the deployment of a NS instance. This includes pr
 
 * **topic:** `infrastructure.service.prepare`
 * **data:** `{instance_id: String, vim_list: [{uuid: String, vm_images: [{image_uuid: String, image_url: String}]}]}`
+* **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
+
+## Create networks for service deployment
+
+Create networks in NFVI-PoPs of a NS instance, after the preparation was done (needs a service.prepare message first).
+
+* **topic:** `infrastructure.service.network.create`
+* **data:** `{instance_id: String, vim_list: [{uuid: String, virtual_links: [{id: String, access: String, dhcp: String, cidr: String, qos: String, qos_requirements: {bandwidth_limit: {bandwidth: int, bandwidth_unit: String}, minimum_bandwidth: {bandwidth: int, bandwidth_unit: String} } } }] }] }`
+* **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
+
+## Delete networks for service deployment
+
+Delete networks in NFVI-PoPs of a NS instance, after the preparation was done (needs a service.prepare message first).
+
+* **topic:** `infrastructure.service.network.delete`
+* **data:** `{instance_id: String, vim_list: [{uuid: String, virtual_links: [{id: String}] }] }`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
 
 ## Deploy a VNF instance for a Service
