@@ -20,7 +20,7 @@ The Infrastructure Abstraction is reachable on the follow topics on the Service 
 * `infrastructure.management.wan.remove`: [Remove WIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#remove-wim)
 * `infrastructure.service.wan.configure`: [Configure WAN for service instance](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#configure-wan-for-service-instance)
 * `infrastructure.service.wan.deconfigure`: [Deconfigure WAN for service instance](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#deconfigure-wan-for-service-instance)
-
+* `infrastructure.slice.prepare`: [Prepare NFVI for network slice deployment](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#prepare-nfvi-for-network-slice-deployment)
 ## Add Compute VIM
 
 Register a Compute VIM to the IA.
