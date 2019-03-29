@@ -186,3 +186,10 @@ Prepare a list of NFVI-PoP for the deployment of a network slice instance. This 
 * **topic:** `infrastructure.slice.prepare`
 * **data:** `{instance_id: String, vim_list: [{uuid: String, virtual_links: [{id: String, access: String, dhcp: String, cidr: String, qos: String, qos_requirements: {bandwidth_limit: {bandwidth: int, bandwidth_unit: String}, minimum_bandwidth: {bandwidth: int, bandwidth_unit: String} } } }] }] }`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
+
+## Remove network slice instance
+
+Remove all the VLs of a given Network Slice instance from the given compute VIM.
+* **topic:** `infrastructure.slice.remove`
+* **data:** `{instance_uuid: String, vim_uuid: String}`
+* **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED" _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
