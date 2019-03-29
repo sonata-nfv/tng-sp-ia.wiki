@@ -178,3 +178,11 @@ Remove the WAN configuration associated with a Network Service instance for a gi
 * **topic:** `infrastructure.service.wan.deconfigure`
 * **data:** `{service_instance_id: String, wim_uuid: String}`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR" or "fail", message field carries a string with the error message.
+
+## Prepare NFVI for network slice deployment
+
+Prepare a list of NFVI-PoP for the deployment of a network slice instance. This includes creating network facilities to which NSs will be attached.
+
+* **topic:** `infrastructure.slice.prepare`
+* **data:** `{instance_id: String, vim_list: [{uuid: String, virtual_links: [{id: String, access: String, dhcp: String, cidr: String, qos: String, qos_requirements: {bandwidth_limit: {bandwidth: int, bandwidth_unit: String}, minimum_bandwidth: {bandwidth: int, bandwidth_unit: String} } } }] }] }`
+* **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
