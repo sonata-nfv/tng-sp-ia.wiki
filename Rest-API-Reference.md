@@ -12,8 +12,25 @@ The Infrastructure Abstraction is reachable on the Rest API on the follow option
 
 ### Input Parameters Examples 
 type:
+* `mock`
 * `heat`
 * `k8s`
+* `endpoint`
+
+json_data for type `mock`:
+```json
+{
+        "uuid": "1111-22222222-33333333-3333",    // optional
+        "name": "Mock", 
+        "country": "Greece",                      // optional
+        "city": "Athens-North",                   // optional
+        "endpoint": "10.100.32.200", 
+        "username": "user",                       // optional
+        "password": "pass",                       // optional
+        "config": {...}                           // optional
+
+}
+```
 
 json_data for type `heat`:
 ```json
@@ -44,6 +61,19 @@ json_data for type `k8s`:
         "city": "Random Galaxy",                   // optional
         "endpoint": "6.6.6.6", 
         "config": {...}
+
+}
+```
+
+json_data for type `endpoint`:
+```json
+{
+        "uuid": "1111-22222222-33333333-6666",
+        "name": "NeP_1, 
+        "country": "Spain",                    // optional
+        "city": "Barcelona",                   // optional
+        "endpoint": "", 
+        "config": {...}                        // optional
 
 }
 ```
