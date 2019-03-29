@@ -66,7 +66,7 @@ Remove a VIM from the the IA, being it a Network VIM or a Compute VIM.
 Prepare a list of NFVI-PoP for the deployment of a NS instance. This includes pre-deploying VNF images in the relevant image repository (e.g. Glance or Docker image repository) and creating network facilities to which VNFs will be attached.
 
 * **topic:** `infrastructure.service.prepare`
-* **data:** `{instance_id: String, vim_list: [{uuid: String, vm_images: [{image_uuid: String, image_url: String}]}]}`
+* **data:** `{instance_id: String, vim_list: [{uuid: String, vm_images: [{image_uuid: String, image_url: String}], virtual_links: [{id: String, access: String, dhcp: String, cidr: String, qos: String, qos_requirements: {bandwidth_limit: {bandwidth: int, bandwidth_unit: String}, minimum_bandwidth: {bandwidth: int, bandwidth_unit: String} } } }] }] }`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
 
 ## Create networks for service deployment
