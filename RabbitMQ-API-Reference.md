@@ -169,7 +169,7 @@ Remove a WIM from the the IA. This also remove the link VIM to WIM.
 Configure the WAN to allow traffic flow defined by the pair (''ingress_nap'',''egress_nap'') to be steered through the NFVI-PoP where VNFs of the relevant service instance are deployed.
 
 * **topic:** `infrastructure.service.wan.configure`
-* **data:** `{service_instance_id: String, wim_uuid: String, ingress: {location: String, nap: String}, egress: {location: String, nap: String}, qos: {latency: int: latency_unit: String, bandwidth: int, bandwidth_unit: String}, bidirectional: bool }`
+* **data:** `{service_instance_id: String, wim_uuid: String, vl_id: String, ingress: {location: String, nap: String}, egress: {location: String, nap: String}, qos: {latency: int: latency_unit: String, bandwidth: int, bandwidth_unit: String}, bidirectional: bool }`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR" or "fail" or "FAILED", message field carries a string with the error message.
 
 ## Deconfigure WAN for service instance
@@ -177,7 +177,7 @@ Configure the WAN to allow traffic flow defined by the pair (''ingress_nap'',''e
 Remove the WAN configuration associated with a Network Service instance for a given WIM.
 
 * **topic:** `infrastructure.service.wan.deconfigure`
-* **data:** `{service_instance_id: String, wim_uuid: String}`
+* **data:** `{service_instance_id: String, wim_uuid: String, vl_id: String}`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR" or "fail", message field carries a string with the error message.
 
 ## Prepare NFVI for network slice deployment
