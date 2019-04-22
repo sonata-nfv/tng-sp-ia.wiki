@@ -5,7 +5,6 @@ The Infrastructure Abstraction is reachable on the follow topics on the Service 
 * `infrastructure.management.compute.list`: [List Compute VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#list-compute-vim)
 * `infrastructure.management.network.list`: [List Network VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#list-network-vim)
 * `infrastructure.management.{network,compute}.remove`: [Remove VIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#remove-vim)
-* `infrastructure.service.prepare`: [Prepare NFVI for service deployment](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#prepare-nfvi-for-service-deployment)
 * `infrastructure.service.network.create`: [Create Networks for service deployment](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#create-networks-for-service-deployment)
 * `infrastructure.service.network.delete`: [Delete Networks for service deployment](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#delete-networks-for-service-deployment)
 * `infrastructure.function.deploy`: [Deploy a VNF instance for a Service](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#deploy-a-vnf-instance-for-a-service)
@@ -20,8 +19,6 @@ The Infrastructure Abstraction is reachable on the follow topics on the Service 
 * `infrastructure.management.wan.remove`: [Remove WIM](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#remove-wim)
 * `infrastructure.service.wan.configure`: [Configure WAN for service instance](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#configure-wan-for-service-instance)
 * `infrastructure.service.wan.deconfigure`: [Deconfigure WAN for service instance](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#deconfigure-wan-for-service-instance)
-* `infrastructure.slice.prepare`: [Prepare NFVI for network slice deployment](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#prepare-nfvi-for-network-slice-deployment)
-* `infrastructure.slice.remove`: [Remove Network Slice instance](https://github.com/sonata-nfv/tng-sp-ia/wiki/RabbitMQ-API-Reference#remove-network-slice-instance)
 ## Add Compute VIM
 
 Register a Compute VIM to the IA.
@@ -62,17 +59,9 @@ Remove a VIM from the the IA, being it a Network VIM or a Compute VIM.
 * **data:** `{uuid:String}`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
 
-## Prepare NFVI for service deployment
-
-Prepare a list of NFVI-PoP for the deployment of a NS instance. This includes pre-deploying VNF images in the relevant image repository (e.g. Glance or Docker image repository) and creating network facilities to which VNFs will be attached.
-
-* **topic:** `infrastructure.service.prepare`
-* **data:** `{instance_id: String, vim_list: [{uuid: String, vm_images: [{image_uuid: String, image_url: String}], virtual_links: [{id: String, access: String, dhcp: String, cidr: String, qos: String, qos_requirements: {bandwidth_limit: {bandwidth: int, bandwidth_unit: String}, minimum_bandwidth: {bandwidth: int, bandwidth_unit: String} } } }] }] }`
-* **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
-
 ## Create networks for service deployment
 
-Create networks in NFVI-PoPs of a NS instance, after the preparation was done (needs a service.prepare message first).
+Create networks in NFVI-PoPs of a Network Service/Slice instance. This message is also used to prepare a list of NFVI-PoP for the deployment of a NS instance (creating network facilities to which VNFs will be attached).
 
 * **topic:** `infrastructure.service.network.create`
 * **data:** `{instance_id: String, vim_list: [{uuid: String, virtual_links: [{id: String, access: String, dhcp: String, cidr: String, qos: String, qos_requirements: {bandwidth_limit: {bandwidth: int, bandwidth_unit: String}, minimum_bandwidth: {bandwidth: int, bandwidth_unit: String} } } }] }] }`
@@ -80,7 +69,7 @@ Create networks in NFVI-PoPs of a NS instance, after the preparation was done (n
 
 ## Delete networks for service deployment
 
-Delete networks in NFVI-PoPs of a NS instance, after the preparation was done (needs a service.prepare message first).
+Delete networks in NFVI-PoPs of a Network Service/Slice instance, after the preparation was done (needs a network.create message first).
 
 * **topic:** `infrastructure.service.network.delete`
 * **data:** `{instance_id: String, vim_list: [{uuid: String, virtual_links: [{id: String}] }] }`
@@ -88,7 +77,7 @@ Delete networks in NFVI-PoPs of a NS instance, after the preparation was done (n
 
 ## Deploy a VNF instance for a Service
 
-Deploy a VNF given the relevant VNFD, the UUID of the compute VIM in which the VNF must be deployed and the service instance ID of the relevant network service instance. This call returns an incomplete VNF Record containing the field that are generated at the infrastructural level, such as VNFC number and identifiers, IP and MAC addresses, etc.
+Deploy a VNF given the relevant VNFD, the UUID of the compute VIM in which the VNF must be deployed and the service instance ID of the relevant network service instance. This includes deploying VNF images in the relevant image repository (e.g. Glance or Docker image repository). This call returns an incomplete VNF Record containing the field that are generated at the infrastructural level, such as VNFC number and identifiers, IP and MAC addresses, etc.
 
 * **topic:** `infrastructure.function.deploy`
 * **data:** `{vim_uuid: String, service_instance_id: String, vnfd: SonataVnfDescriptor}`
@@ -179,18 +168,3 @@ Remove the WAN configuration associated with a Network Service instance for a gi
 * **topic:** `infrastructure.service.wan.deconfigure`
 * **data:** `{service_instance_id: String, wim_uuid: String, vl_id: String}`
 * **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR" or "fail", message field carries a string with the error message.
-
-## Prepare NFVI for network slice deployment
-
-Prepare a list of NFVI-PoP for the deployment of a network slice instance. This includes creating network facilities to which NSs will be attached.
-
-* **topic:** `infrastructure.slice.prepare`
-* **data:** `{instance_id: String, vim_list: [{uuid: String, virtual_links: [{id: String, access: String, dhcp: String, cidr: String, qos: String, qos_requirements: {bandwidth_limit: {bandwidth: int, bandwidth_unit: String}, minimum_bandwidth: {bandwidth: int, bandwidth_unit: String} } } }] }] }`
-* **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED", _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
-
-## Remove network slice instance
-
-Remove all the VLs of a given Network Slice instance from the given compute VIM.
-* **topic:** `infrastructure.slice.remove`
-* **data:** `{instance_uuid: String, vim_uuid: String}`
-* **return:** `{request_status: String, message: String}`, when _request_status_ is "COMPLETED" _message_ field is empty, when _request_status_ is "ERROR", _message_ field carries a string with the error message.
