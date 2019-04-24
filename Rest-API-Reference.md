@@ -77,6 +77,62 @@ json_data for type `endpoint`:
 
 }
 ```
+## Query VIMs details: 
+| Action | HTTP Method | Endpoint |
+| --- | --- | --- |
+| List external networks in a given openstack | GET | `curl -X GET -H "content-type:application/json"  http://localhost:8083/api/ia/v1/vims/heat/networks -d '{json_data}'` |
+| List routers in a given openstack and a given external network | GET | `curl -X GET -H "content-type:application/json"  http://localhost:8083/api/ia/v1/vims/heat/routers/{network_uuid} -d '{json_data}'` |
+
+### Input Parameters Examples 
+
+json_data for list networks:
+```json
+{
+        "endpoint": "172.31.2.1", 
+        "username": "tango", 
+        "password": "t4ng0", 
+        "tenant": "5gtango",
+        "domain": "Default"
+}
+```
+
+json_data for list routers:
+```json
+{
+        "endpoint": "172.31.2.1", 
+        "username": "tango", 
+        "password": "t4ng0", 
+        "tenant": "5gtango",
+        "domain": "Default",
+        "external_network_id": "3283ec5d-984e-46e7-8eac-312a79b878f1"
+}
+```
+
+### Output Parameters Examples 
+
+for list networks:
+```json
+[{
+        "name": "external", 
+        "id": "3283ec5d-984e-46e7-8eac-312a79b878f1"
+},
+{
+        "name": "provider", 
+        "id": "53d43a3e-8c86-48e6-b1cb-f1f2c48833de"
+}]
+```
+
+for list routers:
+```json
+[{
+        "name": "tng-router", 
+        "id": "eecdb2e2-bae8-443e-b96a-bc8871cf4ddc"
+},
+{
+        "name": "sonata.dem-router", 
+        "id": "e8cdd5c7-191f-4215-83f3-53ee1113db86"
+}]
+```
 
 ## WIMs: 
 | Action | HTTP Method | Endpoint |
