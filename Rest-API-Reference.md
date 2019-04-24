@@ -85,7 +85,7 @@ json_data for type `endpoint`:
 
 ### Input Parameters Examples 
 
-json_data for list networks:
+json_data for list networks/routers:
 ```json
 {
         "endpoint": "172.31.2.1", 
@@ -93,18 +93,6 @@ json_data for list networks:
         "password": "t4ng0", 
         "tenant": "5gtango",
         "domain": "Default"
-}
-```
-
-json_data for list routers:
-```json
-{
-        "endpoint": "172.31.2.1", 
-        "username": "tango", 
-        "password": "t4ng0", 
-        "tenant": "5gtango",
-        "domain": "Default",
-        "external_network_id": "3283ec5d-984e-46e7-8eac-312a79b878f1"
 }
 ```
 
