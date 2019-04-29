@@ -80,20 +80,18 @@ json_data for type `endpoint`:
 ## Query VIMs details: 
 | Action | HTTP Method | Endpoint |
 | --- | --- | --- |
-| List external networks in a given openstack | GET | `curl -X GET -H "content-type:application/json"  http://localhost:8083/api/ia/v1/vims/heat/networks -d '{json_data}'` |
-| List routers in a given openstack and a given external network | GET | `curl -X GET -H "content-type:application/json"  http://localhost:8083/api/ia/v1/vims/heat/routers/{network_uuid} -d '{json_data}'` |
+| List external networks in a given openstack | GET | `curl -X GET -H "content-type:application/json"  http://localhost:8083/api/ia/v1/vims/heat/networks?query_params` |
+| List routers in a given openstack and a given external network | GET | `curl -X GET -H "content-type:application/json"  http://localhost:8083/api/ia/v1/vims/heat/routers/{network_uuid}?query_params` |
 
 ### Input Parameters Examples 
 
-json_data for list networks/routers:
-```json
-{
-        "endpoint": "172.31.2.1", 
-        "username": "tango", 
-        "password": "t4ng0", 
-        "tenant": "5gtango",
-        "domain": "Default"
-}
+query_params required for list networks/routers:
+```
+   endpoint=172.31.2.1& 
+   username=tango&
+   password=t4ng0& 
+   tenant=5gtango&
+   domain=Default
 ```
 
 ### Output Parameters Examples 
