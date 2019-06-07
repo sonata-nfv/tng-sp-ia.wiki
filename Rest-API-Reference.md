@@ -48,7 +48,9 @@ json_data for type `heat`:
         "private_network_prefix": "192.168.0.0",
         "private_network_length": "16",
         "external_network_id": "3283ec5d-984e-46e7-8eac-312a79b878f1",
-        "external_router_id": "eecdb2e2-bae8-443e-b96a-bc8871cf4ddc"
+        "external_router_id": "eecdb2e2-bae8-443e-b96a-bc8871cf4ddc",
+        "external_router_ip": "172.31.2.3",        // optional
+        "management_flow_ip": "172.31.2.4"         // optional
 }
 ```
 
