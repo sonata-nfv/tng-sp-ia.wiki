@@ -35,22 +35,23 @@ json_data for type `mock`:
 json_data for type `heat`:
 ```json
 {
-        "uuid": "1111-22222222-33333333-4444",     // optional
+        "uuid": "1111-22222222-33333333-4444",                                   // optional
         "name": "MyOpenstackVIM", 
-        "country": "Portugal",                     // optional
-        "city": "Aveiro",                          // optional
+        "country": "Portugal",                                                   // optional
+        "city": "Aveiro",                                                        // optional
         "endpoint": "172.31.2.1", 
         "username": "tango", 
         "password": "t4ng0", 
         "tenant": "5gtango",
-        "domain": "Default",                       // optional
-        "network_endpoint": "172.31.2.2",          // Use 'Mock' if empty
+        "domain": "Default",                                                     // optional
+        "network_endpoint": "172.31.2.2",                                        // Use 'Mock' if empty
         "private_network_prefix": "192.168.0.0",
         "private_network_length": "16",
         "external_network_id": "3283ec5d-984e-46e7-8eac-312a79b878f1",
         "external_router_id": "eecdb2e2-bae8-443e-b96a-bc8871cf4ddc",
-        "external_router_ip": "172.31.2.3",        // optional
-        "management_flow_ip": "172.31.2.4"         // optional
+        "external_router_ip": "172.31.2.3",                                      // optional
+        "management_flow_ip": "172.31.2.4",                                      // optional
+        "floating_ip_ranging": "172.31.2.5-172.31.2.15, 172.31.2.25-172.31.2.30" // optional
 }
 ```
 
