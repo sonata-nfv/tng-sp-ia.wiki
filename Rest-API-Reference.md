@@ -16,6 +16,7 @@ type:
 * `heat`
 * `k8s`
 * `endpoint`
+* `emu`
 
 json_data for type `mock`:
 ```json
@@ -80,6 +81,20 @@ json_data for type `endpoint`:
 
 }
 ```
+
+json_data for type `emu`:
+```json
+{
+        "uuid": "1111-22222222-33333333-7777",
+        "name": "Emulator, 
+        "country": "Spain",                    // optional
+        "city": "Barcelona",                   // optional
+        "endpoint": "", 
+        "config": {...}                        // optional
+
+}
+```
+
 ## Query VIMs details: 
 | Action | HTTP Method | Endpoint |
 | --- | --- | --- |
@@ -136,6 +151,7 @@ for list routers:
 ### Input Parameters Examples 
 type:
 * `tapi`
+* `emu`
 
 json_data for type `tapi`:
 ```json
@@ -146,6 +162,20 @@ json_data for type `tapi`:
         "username": "tango",                       // optional
         "password": "t4ng0",                       // optional
         "authkey": "...",                          // optional
+        "vim_list": [
+             "vim_uuid1",
+             "vim_uuid2",
+             "vim_uuid3"
+        ]
+}
+```
+
+json_data for type `emu`:
+```json
+{
+        "uuid": "1111-22222222-33333333-7777",     // optional
+        "name": "Emulator", 
+        "endpoint": "", 
         "vim_list": [
              "vim_uuid1",
              "vim_uuid2",
