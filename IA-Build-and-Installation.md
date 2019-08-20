@@ -74,6 +74,6 @@ sed -i "s/REPOPASS/$repo_pass/" /etc/son-mano/postgres.config
 ```diff
 - @Deprecated ??
 ```
-Once the two containers of the abstraction layer are running and configured, there is still no information stored in the Infrastructure repository on the VIMs/WIMs to be used as NFVI. Since this information is more structured and can change at runtime, the IA provides a set of API through which those can be configured. Anyway, the only endpoint that the IA offers is through the message bus, therefore this configuration is facilitated for the users through the Gatekeeper module Gtk_vim and the Sonata GUI, which provides a more user-friendly way of configuring NFVI. The following image exemplifies the minimum configuration steps required to configure a simple NFVI composed by one NFVI PoP and one WIM.
+Once the containers of the abstraction layer are running and configured, there is still no information stored in the Infrastructure repository on the VIMs/WIMs to be used as NFVI. Since this information is more structured and can change at runtime, the IA provides a REST API through which those can be configured.
 
-![VIM And WIM configuration flow](https://github.com/sonata-nfv/tng-sp-ia/wiki/images/uml-73a96d798cd25479d64b2386e70aa918-13094e50009fa0a79a8ef4b59da083bc.png)
+[VIM/WIM configuration API](https://github.com/sonata-nfv/tng-sp-ia/wiki/Rest-API-Reference)
