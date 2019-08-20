@@ -18,5 +18,5 @@ The topics that the IA-NBI send to IA Wrappers are the following:
 *Note: The messages content (body) is not changed by the IA-NBI, only the "reply-to" header is mangled*
 
 At this moment, the following IA-Wrappers names that are configured:
-* Vim Wrappers: heat, mock and ovs
-* Wim Wrappers: vtn and mock
+* Vim Wrappers: heat, mock, ovs, k8s and emu
+* Wim Wrappers: vtn, mock, tapi and emu
