@@ -1,9 +1,13 @@
 The IA-NBI is one of the components of the Infrastructure Abstraction layer. It enables the interaction between the Service Platform components and one or more VIM/WIM. The others components of the Infrastructure Abstraction layer are the wrappers for the different VIM/WIM implementations. Using this specific wrappers, the IA-NBI exports a common interface to the Service platform to manage computational and storage resource, deploy and manage services, provide necessary instance information for the monitoring and management facilities of the service platform.
-Currently, available wrappers are:
+Currently, available wrappers, in this repo, are:
 * HEAT Wrapper
 * OVS Wrapper
 * VTN Wrapper
 * Mock Wrapper
+Currently, available wrappers, outside this repo, are:
+* [k8s Wrapper](https://github.com/sonata-nfv/tng-sp-ia-k8s)
+* [tapi Wrapper](https://github.com/sonata-nfv/tng-sp-ia-wtapi)
+* [emu Wrapper](https://github.com/sonata-nfv/tng-sp-ia-emu)
 
 ## Functions
 The IA implements the following functions:
