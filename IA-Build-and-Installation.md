@@ -71,9 +71,7 @@ sed -i "s/REPOPASS/$repo_pass/" /etc/son-mano/postgres.config
 ```
 
 ## VIMs and WIMs configuration 
-```diff
-- @Deprecated ??
-```
+
 Once the containers of the abstraction layer are running and configured, there is still no information stored in the Infrastructure repository on the VIMs/WIMs to be used as NFVI. Since this information is more structured and can change at runtime, the IA provides a REST API through which those can be configured.
 
 [VIM/WIM configuration API](https://github.com/sonata-nfv/tng-sp-ia/wiki/Rest-API-Reference)
