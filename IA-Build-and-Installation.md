@@ -25,7 +25,7 @@ repo_pass=sonata
 To build the VIM/Wim Wrappers that are developed in Java the procedure was the same like [IA-NBI](https://github.com/sonata-nfv/tng-sp-ia/wiki/IA-Build-and-Installation#ia-nbi).
 
 ## Basic configuration 
-Basic configurations are limited to the connectivity parameters to these entities. What follows is valid for both the IA-NBI and the VIM/WIM Wrappers containers. These configuration parameters are stored in relevant configuration files ([broker.config](https://github.com/sonata-nfv/son-sp-infrabstract/blob/master/vim-adaptor/broker.config) and [postgres.config](https://github.com/sonata-nfv/son-sp-infrabstract/blob/master/vim-adaptor/postgres.config)) that are passed to the container in the container building phase.
+Basic configurations are limited to the connectivity parameters to these entities. What follows is valid for both the IA-NBI and the VIM/WIM Wrappers containers. These configuration parameters are stored in relevant configuration files ([broker.config](https://github.com/sonata-nfv/tng-sp-ia/blob/master/ia-nbi/broker.config) and [postgres.config](https://github.com/sonata-nfv/tng-sp-ia/blob/master/ia-nbi/postgres.config)) that are passed to the container in the container building phase.
 
 ```
 {
